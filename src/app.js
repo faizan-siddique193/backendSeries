@@ -13,4 +13,15 @@ app.use(express.urlencoded({extended: true, limit: "16kb"}))
 app.use(express.static("public"))
 app.use(cookieParser())
 
+
+
+// import userrouter
+
+import { userRegister } from "./controllers/user.controller.js";
+
+// ROUTERS DECLARATION
+
+app.use("/api/v1/users", userRegister)
+
+// http://localhost:8000/api/v1/users/register
 export { app };
